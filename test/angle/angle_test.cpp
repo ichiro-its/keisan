@@ -18,6 +18,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <cstring>
+#include <new>
+
 #include "../comparison/angle.hpp"
 
 namespace ksn = keisan;
@@ -25,6 +28,17 @@ namespace ksn = keisan;
 using ksn::literals::operator""_deg;
 using ksn::literals::operator""_pi;
 using ksn::literals::operator""_pi_rad;
+
+TEST(AngleTest, DefaultIsZero)
+{
+  // garbage under the object shows up if a member is left uninitialized
+  alignas(ksn::Angle<double>) unsigned char memory[sizeof(ksn::Angle<double>)];
+  std::memset(memory, 0xAB, sizeof(memory));
+  auto * angle = new (memory) ksn::Angle<double>();
+
+  EXPECT_DOUBLE_EQ(angle->radian(), 0.0);
+  EXPECT_DOUBLE_EQ(angle->degree(), 0.0);
+}
 
 TEST(AngleTest, MakeDegree)
 {

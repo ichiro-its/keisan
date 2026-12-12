@@ -18,6 +18,9 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 // THE SOFTWARE.
 
+#include <cstring>
+#include <new>
+
 #include "../comparison/point_3.hpp"
 
 namespace ksn = keisan;
@@ -29,6 +32,16 @@ TEST(Point3Test, InitialValue)
   EXPECT_DOUBLE_EQ(point.x, 1.0);
   EXPECT_DOUBLE_EQ(point.y, 3.0);
   EXPECT_DOUBLE_EQ(point.z, 5.0);
+}
+
+TEST(Point3Test, DefaultIsZero)
+{
+  // garbage under the object shows up if a member is left uninitialized
+  alignas(ksn::Point3) unsigned char memory[sizeof(ksn::Point3)];
+  std::memset(memory, 0xAB, sizeof(memory));
+  auto * point = new (memory) ksn::Point3();
+
+  EXPECT_POINT3_EQ(*point, ksn::Point3(0.0, 0.0, 0.0));
 }
 
 TEST(Point3Test, ZeroValue)

@@ -32,6 +32,8 @@ namespace keisan
 {
 
 Point2::Point2()
+: x(0.0),
+  y(0.0)
 {
 }
 

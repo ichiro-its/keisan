@@ -87,6 +87,8 @@ Angle<IfElseFloat<T, double>> signed_arctan(const T & y, const T & x)
 
 template<typename T>
 Angle<T>::Angle()
+: data(0),
+  is_degree(false)
 {
 }
 
